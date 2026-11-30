@@ -33,8 +33,8 @@
       <a href="https://sh1n1230.github.io/SpotifyEmbedded/top-tracks.json">曲名とアーティストを JSON で読む</a>
     </td>
     <td valign="top" width="33%" align="center">
-      <h2><img src="./title.contributions.svg" alt="Contributions" /></h2>
-      <img src="./metrics.plugin.isocalendar.fullyear.svg" alt="GitHub の過去1年間のコントリビューションカレンダー。連続記録と1日あたりのコミット数を表示" />
+      <h2><img src="./title.languages.svg" alt="Languages" /></h2>
+      <img src="./metrics.plugin.languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
     </td>
   </tr>
 </table>
