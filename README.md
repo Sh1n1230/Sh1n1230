@@ -19,20 +19,20 @@
   <tbody>
     <tr>
       <td width="33%" align="center">
-        <h2><img src="./title.github-stats.svg" alt="GitHub Stats" /></h2>
+        <h2><img src="./assets/titles/github-stats.svg" alt="GitHub Stats" /></h2>
       </td>
       <td width="33%" align="center">
-        <h2><img src="./title.coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
+        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
       </td>
       <td width="33%" align="center">
-        <h2><img src="./title.languages.svg" alt="Languages" /></h2>
+        <h2><img src="./assets/titles/languages.svg" alt="Languages" /></h2>
       </td>
     </tr>
   </tbody>
   <tbody>
     <tr>
       <td valign="middle" align="center">
-        <img src="./metrics.classic.svg" alt="GitHub のプロフィール指標（参加リポジトリ数、リリース数、フォロワー数など。毎日自動更新）" />
+        <img src="./assets/metrics/classic.svg" alt="GitHub のプロフィール指標（参加リポジトリ数、リリース数、フォロワー数など。毎日自動更新）" />
       </td>
       <td valign="middle" align="center">
         <!-- SpotifyEmbedded の実例として、常に最新の画像を外部から直接読み込む。
@@ -44,7 +44,7 @@
         </picture>
       </td>
       <td valign="middle" align="center">
-        <img src="./metrics.plugin.languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
+        <img src="./assets/metrics/languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
       </td>
     </tr>
   </tbody>
