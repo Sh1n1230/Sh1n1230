@@ -34,13 +34,21 @@ jobs:
         env:
           METRICS_IMAGE: ghcr.io/lowlighter/metrics@sha256:257392f90340f916cb8b815026f259399f6b246d3eb7de38b58bfe7a07bd5b65 # v3.34
           METRICS_VERSION: 3.34.0
+        # ghcr の一時的な失敗で当日の更新が落ちないよう、数回まで再試行する
         run: |
-          docker image pull "$METRICS_IMAGE"
+          for i in 1 2 3; do
+            docker image pull "$METRICS_IMAGE" && break
+            [ "$i" -eq 3 ] && exit 1
+            echo "::warning::docker pull に失敗したため再試行する（${i} 回目）"
+            sleep $((i * 15))
+          done
           docker image tag "$METRICS_IMAGE" "metrics:$METRICS_VERSION"
 
       # 生成ステップはファイル出力だけにし、最後に 1 回だけまとめてコミットする。
       # 片方だけ成功したときに、日付のずれた組み合わせが公開されないようにするため。
+      # ふだんは 1 分以内に終わる。止まったときにジョブ全体の 15 分を使い切らず、失敗として通知されるようにする
       - name: Generate classic profile
+        timeout-minutes: 5
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           use_prebuilt_image: no
@@ -50,15 +58,23 @@ jobs:
           output_action: none
           config_timezone: Asia/Tokyo
           # 既定の配色は明るい背景向けで、ダークテーマでは文字のコントラストが足りないため上書きする
+          # 草のセルの色はライト用で固定されているため、ダークでは GitHub のダーク配色に置き換える
           extras_css: |
             svg{color:#59636e}
             h1,h2{color:#0969da}
             @media (prefers-color-scheme: dark){
               svg{color:#c9d1d9}
               h1,h2{color:#58a6ff}
+              .calendar .day{outline-color:rgba(240,246,252,.05)}
+              rect.day[fill="#ebedf0"]{fill:#161b22}
+              rect.day[fill="#9be9a8"]{fill:#0e4429}
+              rect.day[fill="#40c463"]{fill:#006d32}
+              rect.day[fill="#30a14e"]{fill:#26a641}
+              rect.day[fill="#216e39"]{fill:#39d353}
             }
 
       - name: Generate most used languages
+        timeout-minutes: 5
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           use_prebuilt_image: no
@@ -79,26 +95,42 @@ jobs:
           plugin_languages_ignored: html, css
           plugin_languages_details: percentage
 
+      # 生成物を検証し、壊れていたら公開せずに失敗させる（前回の画像が残る）。
+      # あわせて classic に埋め込まれる大きなアバターを表示サイズに合わせて縮める
+      - name: Validate and shrink generated metrics
+        run: |
+          mkdir -p "$RUNNER_TEMP/metrics"
+          python3 -I .github/scripts/postprocess_metrics.py /metrics_renders "$RUNNER_TEMP/metrics" \
+            metrics.classic.svg metrics.plugin.languages.svg
+
+      # 生成物は「新しく作った方が正しい」ので、push が競合したら最新の main に置き直して再試行する。
+      # rebase は生成物どうしの衝突で止まり得るため使わない
       - name: Commit generated metrics
         run: |
-          # lowlighter/metrics はワークスペースではなく /metrics_renders に書き出す
-          cp /metrics_renders/metrics.classic.svg /metrics_renders/metrics.plugin.languages.svg .
-          git add metrics.classic.svg metrics.plugin.languages.svg
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update generated metrics"
-          # 実行中に人のコミットが入っても push が失敗しないよう、取り込んでから push する
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for i in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            cp "$RUNNER_TEMP"/metrics/*.svg .
+            git add metrics.classic.svg metrics.plugin.languages.svg
+            if git diff --cached --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
+            git commit -m "Update generated metrics"
+            git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            echo "::warning::push が競合したため再試行する（${i} 回目）"
+            sleep $((i * 10))
+          done
+          exit 1
 
   # issues: write は METRICS_TOKEN を扱うジョブに持たせず、通知専用のジョブだけに付ける
   report-failure:
     needs: metrics
-    if: failure()
+    # タイムアウトで打ち切られたジョブは failure ではなく cancelled になり、failure() では拾えない。
+    # 手動で取り消した実行も通知されるが、まれなので許容する
+    if: ${{ always() && needs.metrics.result != 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -109,10 +141,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE_TITLE: metrics ワークフローが失敗した
+          RESULT: ${{ needs.metrics.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           existing=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq 'length')
           if [ "$existing" -eq 0 ]; then
             gh issue create --title "$ISSUE_TITLE" \
-              --body "metrics ワークフローが失敗した（ブランチ: \`${GITHUB_REF_NAME}\`）。実行ログ: ${RUN_URL}"
+              --body "metrics ワークフローが失敗した（結果: \`${RESULT}\`、ブランチ: \`${GITHUB_REF_NAME}\`）。実行ログ: ${RUN_URL}"
           fi

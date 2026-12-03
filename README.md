@@ -13,21 +13,22 @@
 <br>
 
 <!-- 見出しと内容を別の行に分ける。見出しの高さは揃えたまま、高さの異なる画像を縦中央に揃えるため。
-     thead を使うのは、GitHub が tbody の偶数行に付ける背景色を避けるため -->
+     レイアウト用の表なので th は使わない（支援技術がデータ表として列見出しを読み上げるため）。
+     GitHub は偶数行（tr:nth-child(2n)）に背景色を付けるので、各行を別の tbody に入れてどちらも 1 行目にする -->
 <table width="100%">
-  <thead>
+  <tbody>
     <tr>
-      <th width="33%" align="center">
+      <td width="33%" align="center">
         <h2><img src="./title.github-stats.svg" alt="GitHub Stats" /></h2>
-      </th>
-      <th width="33%" align="center">
+      </td>
+      <td width="33%" align="center">
         <h2><img src="./title.coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
-      </th>
-      <th width="33%" align="center">
+      </td>
+      <td width="33%" align="center">
         <h2><img src="./title.languages.svg" alt="Languages" /></h2>
-      </th>
+      </td>
     </tr>
-  </thead>
+  </tbody>
   <tbody>
     <tr>
       <td valign="middle" align="center">
