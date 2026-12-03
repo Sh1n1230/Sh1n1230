@@ -21,6 +21,11 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+    # 生成物の置き場所とファイル名はここだけで定義する（README からの参照と揃っているかは CI で確認する）
+    env:
+      METRICS_DIR: assets/metrics
+      CLASSIC_SVG: classic.svg
+      LANGUAGES_SVG: languages.svg
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,7 +58,7 @@ jobs:
         with:
           use_prebuilt_image: no
           token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics.classic.svg
+          filename: ${{ env.CLASSIC_SVG }}
           base: header, repositories
           output_action: none
           config_timezone: Asia/Tokyo
@@ -79,7 +84,7 @@ jobs:
         with:
           use_prebuilt_image: no
           token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics.plugin.languages.svg
+          filename: ${{ env.LANGUAGES_SVG }}
           base: ""
           output_action: none
           config_timezone: Asia/Tokyo
@@ -101,7 +106,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/metrics"
           python3 -I .github/scripts/postprocess_metrics.py /metrics_renders "$RUNNER_TEMP/metrics" \
-            metrics.classic.svg metrics.plugin.languages.svg
+            "$CLASSIC_SVG" "$LANGUAGES_SVG"
 
       # 生成物は「新しく作った方が正しい」ので、push が競合したら最新の main に置き直して再試行する。
       # rebase は生成物どうしの衝突で止まり得るため使わない
@@ -112,8 +117,9 @@ jobs:
           for i in 1 2 3; do
             git fetch origin "$GITHUB_REF_NAME"
             git reset --hard FETCH_HEAD
-            cp "$RUNNER_TEMP"/metrics/*.svg .
-            git add metrics.classic.svg metrics.plugin.languages.svg
+            mkdir -p "$METRICS_DIR"
+            cp "$RUNNER_TEMP"/metrics/*.svg "$METRICS_DIR/"
+            git add "$METRICS_DIR"
             if git diff --cached --quiet; then
               echo "No changes to commit"
               exit 0
