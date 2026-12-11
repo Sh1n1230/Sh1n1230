@@ -1,17 +1,3 @@
-<div align="center">
-  <a href="https://sh1n1230.github.io/Portfolio/">
-    <img src="https://img.shields.io/badge/Portfolio%20Classic-0078D4?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio Classic" />
-  </a>
-  <a href="https://sh1n1230-dev.vercel.app/ja">
-    <img src="https://img.shields.io/badge/Portfolio%20Preview-000000?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio Preview" />
-  </a>
-  <a href="https://www.kaggle.com/sh1n1230">
-    <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" />
-  </a>
-</div>
-
-<br>
-
 <!-- 見出しと内容を別の行に分ける。見出しの高さは揃えたまま、高さの異なる画像を縦中央に揃えるため。
      レイアウト用の表なので th は使わない（支援技術がデータ表として列見出しを読み上げるため）。
      GitHub は偶数行（tr:nth-child(2n)）に背景色を付けるので、各行を別の tbody に入れてどちらも 1 行目にする -->
