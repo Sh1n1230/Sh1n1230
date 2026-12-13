@@ -1,0 +1,80 @@
+name: Music trial
+
+# 試験用: SpotifyEmbedded のランキング画像を、lowlighter/metrics の音楽プラグインで置き換えられるかを見る。
+# 画像は 1 日で消える成果物として出すだけで、リポジトリにも README にも反映しない。
+# 採用するときは、画像の置き場所を決めてから作り直す。main に毎日コミットすると曲名とジャケットが履歴に残り、
+# Spotify Developer Terms IV.3.1（恒久的な保存の禁止）に触れるおそれがある。
+on:
+  push:
+    branches: [trial/metrics-music]
+    paths: [.github/workflows/music-trial.yml]
+
+permissions: {}
+
+jobs:
+  music:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MUSIC_FILE: top-tracks.svg
+    steps:
+      # metrics.yml と同じ固定済みのイメージを使う（理由は metrics.yml の同じステップを参照）。
+      # 採用するときは、重複をなくすため共通の composite action に切り出す
+      - name: Prepare pinned metrics image
+        env:
+          METRICS_IMAGE: ghcr.io/lowlighter/metrics@sha256:257392f90340f916cb8b815026f259399f6b246d3eb7de38b58bfe7a07bd5b65 # v3.34
+          METRICS_VERSION: 3.34.0
+        run: |
+          docker image pull "$METRICS_IMAGE"
+          docker image tag "$METRICS_IMAGE" "metrics:$METRICS_VERSION"
+
+      # plugins_errors_fatal は使わない。失敗時に debug が自動で有効になり、公開ログに余計な情報が出るため。
+      # 認証情報を 3 つの Secrets に分けているのは、ログで 1 つずつ伏せ字にさせるため
+      - name: Generate top tracks
+        timeout-minutes: 5
+        uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
+        with:
+          use_prebuilt_image: no
+          token: NOT_NEEDED
+          user: ${{ github.repository_owner }}
+          filename: ${{ env.MUSIC_FILE }}
+          base: ""
+          output_action: none
+          config_timezone: Asia/Tokyo
+          plugin_music: yes
+          plugin_music_provider: spotify
+          plugin_music_mode: top
+          plugin_music_top_type: tracks
+          plugin_music_time_range: short
+          plugin_music_limit: 3
+          plugin_music_token: ${{ secrets.SPOTIFY_CLIENT_ID }}, ${{ secrets.SPOTIFY_CLIENT_SECRET }}, ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          # 配色は metrics.yml に合わせる。ジャケットの角丸は Spotify の Design ガイドの 4px にする
+          extras_css: |
+            svg{color:#59636e}
+            h2{color:#0969da}
+            .track .artist{color:#59636e}
+            .track img{border-radius:4px}
+            @media (prefers-color-scheme: dark){
+              svg{color:#c9d1d9}
+              h2{color:#58a6ff}
+              .track .artist{color:#9198a1}
+            }
+
+      # プラグインが失敗しても metrics は成功扱いになり、エラー文の入った画像を出すので、ここで止める
+      - name: Validate generated image
+        run: |
+          file="/metrics_renders/$MUSIC_FILE"
+          python3 -I -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "$file"
+          if grep -q 'field error' "$file" || ! grep -q 'class="track"' "$file"; then
+            echo "::error::曲を取得できなかった（Secrets の値か、トークンの失効を確かめる）"
+            exit 1
+          fi
+          echo "$MUSIC_FILE: $(wc -c < "$file") バイト"
+
+      - name: Upload image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: top-tracks
+          path: /metrics_renders/${{ env.MUSIC_FILE }}
+          if-no-files-found: error
+          retention-days: 1
