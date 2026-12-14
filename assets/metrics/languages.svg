@@ -26,14 +26,14 @@ h2,h3{color:#0969da}
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" x="0" y="0" width="254.5984540008276" height="8" fill="#3572A5"/>
-                    <rect mask="url(#languages-bar)" x="254.5984540008276" y="0" width="125.50542019234037" height="8" fill="#3178c6"/>
-                    <rect mask="url(#languages-bar)" x="380.103874193168" y="0" width="30.058493700263263" height="8" fill="#7355dd"/>
-                    <rect mask="url(#languages-bar)" x="410.1623678934312" y="0" width="26.31364153368555" height="8" fill="#F05138"/>
-                    <rect mask="url(#languages-bar)" x="436.4760094271168" y="0" width="7.999120455603998" height="8" fill="#012456"/>
-                    <rect mask="url(#languages-bar)" x="444.4751298827208" y="0" width="7.922799989605385" height="8" fill="#89e051"/>
-                    <rect mask="url(#languages-bar)" x="452.3979298723262" y="0" width="4.885613252335291" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="457.2835431246615" y="0" width="2.716456875338575" height="8" fill="#a52a22"/>
+                    <rect mask="url(#languages-bar)" x="0" y="0" width="233.07454129951353" height="8" fill="#3572A5"/>
+                    <rect mask="url(#languages-bar)" x="233.07454129951353" y="0" width="153.64911553850186" height="8" fill="#3178c6"/>
+                    <rect mask="url(#languages-bar)" x="386.7236568380154" y="0" width="27.51732982369329" height="8" fill="#7355dd"/>
+                    <rect mask="url(#languages-bar)" x="414.2409866617087" y="0" width="24.08906980387105" height="8" fill="#F05138"/>
+                    <rect mask="url(#languages-bar)" x="438.3300564655798" y="0" width="7.322869804163843" height="8" fill="#012456"/>
+                    <rect mask="url(#languages-bar)" x="445.65292626974366" y="0" width="7.253001518143795" height="8" fill="#89e051"/>
+                    <rect mask="url(#languages-bar)" x="452.90592778788744" y="0" width="4.607266301746085" height="8" fill="#f1e05a"/>
+                    <rect mask="url(#languages-bar)" x="457.51319408963354" y="0" width="2.486805910366565" height="8" fill="#a52a22"/>
                 </svg>
                 <div class="row fill-width">
                     <section>
@@ -45,7 +45,7 @@ h2,h3{color:#0969da}
                                 Python
                             </div>
                             <small>
-                                <div>55.35%</div>
+                                <div>50.67%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -56,7 +56,7 @@ h2,h3{color:#0969da}
                                 C#
                             </div>
                             <small>
-                                <div>6.53%</div>
+                                <div>5.98%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -67,7 +67,7 @@ h2,h3{color:#0969da}
                                 PowerShell
                             </div>
                             <small>
-                                <div>1.74%</div>
+                                <div>1.59%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -78,7 +78,7 @@ h2,h3{color:#0969da}
                                 JavaScript
                             </div>
                             <small>
-                                <div>1.06%</div>
+                                <div>1%</div>
                             </small>
                         </div>
                     </section>
@@ -91,7 +91,7 @@ h2,h3{color:#0969da}
                                 TypeScript
                             </div>
                             <small>
-                                <div>27.28%</div>
+                                <div>33.4%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -102,7 +102,7 @@ h2,h3{color:#0969da}
                                 Swift
                             </div>
                             <small>
-                                <div>5.72%</div>
+                                <div>5.24%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -113,7 +113,7 @@ h2,h3{color:#0969da}
                                 Shell
                             </div>
                             <small>
-                                <div>1.72%</div>
+                                <div>1.58%</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -124,7 +124,7 @@ h2,h3{color:#0969da}
                                 Jinja
                             </div>
                             <small>
-                                <div>0.59%</div>
+                                <div>0.54%</div>
                             </small>
                         </div>
                     </section>
