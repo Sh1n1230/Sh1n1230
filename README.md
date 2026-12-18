@@ -23,13 +23,10 @@
       </td>
     </tr>
   </tbody>
-</table>
-<!-- 03 は見出しとカードを同じ行に並べる。上の表に入れると列幅（50%）に合わせてカードが縮むので、別の表にする。
-     カード（幅 446px）の Spotify ロゴは 80px で、ガイドラインの下限は 70px。カードを縮めないよう見出しを 320px に抑え、
-     幅 846px のページで 320 + 446 + セルの余白（約 55px）が収まるようにしている。狭い画面ではカードも縮む -->
-<table width="100%">
   <tbody>
     <tr>
+      <!-- 03 は見出しとカードを同じ行に並べる（01・02 と仕切り線を揃えるため同じ表に入れる）。
+           列に入るとカードは幅 446px から縮むが、Spotify ロゴの下限（70px）は now-playing-embed 側で守っている -->
       <td valign="middle" align="center">
         <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" width="320" /></h2>
       </td>
