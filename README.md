@@ -4,13 +4,10 @@
 <table width="100%">
   <tbody>
     <tr>
-      <td width="33%" align="center">
+      <td width="50%" align="center">
         <h2><img src="./assets/titles/github-stats.svg" alt="GitHub Stats" /></h2>
       </td>
-      <td width="33%" align="center">
-        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
-      </td>
-      <td width="33%" align="center">
+      <td width="50%" align="center">
         <h2><img src="./assets/titles/languages.svg" alt="Languages" /></h2>
       </td>
     </tr>
@@ -21,16 +18,29 @@
         <img src="./assets/metrics/classic.svg" alt="GitHub のプロフィール指標（参加リポジトリ数、リリース数、フォロワー数など。毎日自動更新）" />
       </td>
       <td valign="middle" align="center">
-        <!-- SpotifyEmbedded の実例として、常に最新の画像を外部から直接読み込む。
-             ranking-top3.svg はダーク専用の配色なので、ライトテーマでは ranking-top3-light.svg に切り替える。
-             上位3曲版は SpotifyEmbedded の Variables RANKING_EXTRA_COUNTS=3 で出力される -->
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://sh1n1230.github.io/SpotifyEmbedded/ranking-top3.svg" />
-          <img src="https://sh1n1230.github.io/SpotifyEmbedded/ranking-top3-light.svg" alt="Spotify の直近4週間の再生ランキング。上位3曲とランキング全体のムード要約" />
-        </picture>
-      </td>
-      <td valign="middle" align="center">
         <img src="./assets/metrics/languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td colspan="2" align="center">
+        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" width="396" /></h2>
+      </td>
+    </tr>
+  </tbody>
+  <tbody>
+    <tr>
+      <td colspan="2" valign="middle" align="center">
+        <!-- now-playing-embed の実例。表示のたびに Worker が作るので、画像をこのリポジトリに置かない。
+             picture で分けると、OS の設定ではなく GitHub のテーマに合う。
+             列に入れると縮み、Spotify のロゴがガイドラインの下限（70px）より小さくなるので、1行を使う -->
+        <a href="https://now-playing-embed.sh1n1230.workers.dev/open">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=dark" />
+            <img src="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=light" alt="Spotify で再生中の曲、または最後に聴いた曲" />
+          </picture>
+        </a>
       </td>
     </tr>
   </tbody>
