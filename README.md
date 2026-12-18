@@ -23,19 +23,19 @@
       </td>
     </tr>
   </tbody>
+</table>
+<!-- 03 は見出しとカードを同じ行に並べる。上の表に入れると列幅（50%）に合わせてカードが縮むので、別の表にする。
+     カード（幅 446px）の Spotify ロゴは 80px で、ガイドラインの下限は 70px。カードを縮めないよう見出しを 320px に抑え、
+     幅 846px のページで 320 + 446 + セルの余白（約 55px）が収まるようにしている。狭い画面ではカードも縮む -->
+<table width="100%">
   <tbody>
     <tr>
-      <td colspan="2" align="center">
-        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" width="396" /></h2>
+      <td valign="middle" align="center">
+        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" width="320" /></h2>
       </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td colspan="2" valign="middle" align="center">
+      <td valign="middle" align="center">
         <!-- now-playing-embed の実例。表示のたびに Worker が作るので、画像をこのリポジトリに置かない。
-             picture で分けると、OS の設定ではなく GitHub のテーマに合う。
-             列に入れると縮み、Spotify のロゴがガイドラインの下限（70px）より小さくなるので、1行を使う -->
+             picture で分けると、OS の設定ではなく GitHub のテーマに合う -->
         <a href="https://now-playing-embed.sh1n1230.workers.dev/open">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=dark" />
