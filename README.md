@@ -5,10 +5,13 @@
 <table width="100%">
   <tbody>
     <tr>
-      <td width="50%" align="center">
+      <td width="30%" align="center">
         <h2><img src="./assets/titles/github-stats.svg" alt="GitHub Stats" /></h2>
       </td>
-      <td width="50%" align="center">
+      <td width="40%" align="center">
+        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
+      </td>
+      <td width="30%" align="center">
         <h2><img src="./assets/titles/languages.svg" alt="Languages" /></h2>
       </td>
     </tr>
@@ -19,29 +22,19 @@
         <img src="./assets/metrics/classic.svg" alt="GitHub のプロフィール指標（参加リポジトリ数、リリース数、フォロワー数など。毎日自動更新）" />
       </td>
       <td valign="middle" align="center">
-        <img src="./assets/metrics/languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
-      </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td colspan="2" align="center">
-        <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" width="396" /></h2>
-      </td>
-    </tr>
-  </tbody>
-  <tbody>
-    <tr>
-      <td colspan="2" valign="middle" align="center">
         <!-- now-playing-embed の実例。表示のたびに Worker が作るので、画像をこのリポジトリに置かない。
              picture で分けると、OS の設定ではなく GitHub のテーマに合う。
-             列に入れると縮み、Spotify のロゴがガイドラインの下限（70px）より小さくなるので、1行を使う -->
+             カードは表示された大きさに合わせて配置を切り替え、元の約 68% 未満ではジャケットを省く。
+             幅 846px のページでもジャケットが残るよう、この列だけ 40% にする（両側は 30%） -->
         <a href="https://now-playing-embed.sh1n1230.workers.dev/open">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=dark" />
             <img src="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=light" alt="Spotify で再生中の曲、または最後に聴いた曲" />
           </picture>
         </a>
+      </td>
+      <td valign="middle" align="center">
+        <img src="./assets/metrics/languages.svg" alt="GitHub のリポジトリでよく使っている言語の割合（HTML と CSS を除く。毎日自動更新）" />
       </td>
     </tr>
   </tbody>
