@@ -5,13 +5,13 @@
 <table width="100%">
   <tbody>
     <tr>
-      <td width="30%" align="center">
+      <td width="29%" align="center">
         <h2><img src="./assets/titles/github-stats.svg" alt="GitHub Stats" /></h2>
       </td>
-      <td width="40%" align="center">
+      <td width="42%" align="center">
         <h2><img src="./assets/titles/coup-de-coeur.svg" alt="Coup de Cœur" /></h2>
       </td>
-      <td width="30%" align="center">
+      <td width="29%" align="center">
         <h2><img src="./assets/titles/languages.svg" alt="Languages" /></h2>
       </td>
     </tr>
@@ -24,8 +24,9 @@
       <td valign="middle" align="center">
         <!-- now-playing-embed の実例。表示のたびに Worker が作るので、画像をこのリポジトリに置かない。
              picture で分けると、OS の設定ではなく GitHub のテーマに合う。
-             カードは表示された大きさに合わせて配置を切り替え、元の約 68% 未満ではジャケットを省く。
-             幅 846px のページでもジャケットが残るよう、この列だけ 40% にする（両側は 30%） -->
+             カード（元は幅 460px）は、表示が約 68%（幅 311px）以下になると、曲を出さず「Too small to show the track」とだけ出す。
+             プロフィールの表は最大で幅 846px で、40% の列だとカードがちょうど 311px になり、曲が出ない。
+             両側が見劣りしないよう、広げるのは曲が出る分にとどめて 42%（カードは約 328px）にする（両側は 29%） -->
         <a href="https://now-playing-embed.sh1n1230.workers.dev/open">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="https://now-playing-embed.sh1n1230.workers.dev/badge.svg?theme=dark" />
